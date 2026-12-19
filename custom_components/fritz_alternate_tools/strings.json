@@ -1,0 +1,139 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up FRITZ! Tools",
+        "description": "Enter connection details for your FRITZ!Box.",
+        "data": {
+          "host": "IP address or hostname",
+          "port": "Port (optional)",
+          "username": "Username",
+          "password": "Password",
+          "use_tls": "Use HTTPS/TLS",
+          "verify_ssl": "Verify SSL certificate",
+          "dsl_mode": "DSL information",
+          "scan_interval": "Polling interval (seconds)"
+        },
+        "data_description": {
+          "port": "Leave empty for default port (49000 without TLS, 49443 with HTTPS/TLS).",
+          "verify_ssl": "Disable for self-signed FRITZ!Box certificates."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure FRITZ! Tools",
+        "description": "Update connection and integration settings.",
+        "data": {
+          "host": "IP address or hostname",
+          "port": "Port (optional)",
+          "username": "Username",
+          "password": "Password",
+          "use_tls": "Use HTTPS/TLS",
+          "verify_ssl": "Verify SSL certificate",
+          "dsl_mode": "DSL information",
+          "scan_interval": "Polling interval (seconds)"
+        },
+        "data_description": {
+          "port": "Leave empty for default port (49000 without TLS, 49443 with HTTPS/TLS).",
+          "verify_ssl": "Disable for self-signed FRITZ!Box certificates."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to FRITZ!Box. Please check IP, port, and TR-064 settings.",
+      "invalid_auth": "Invalid username or password.",
+      "unknown": "Unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "Device is already configured.",
+      "reconfigure_successful": "Configuration updated successfully."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "FRITZ! Tools Options",
+        "description": "Update device and polling settings.",
+        "data": {
+          "host": "IP address or hostname",
+          "port": "Port (optional)",
+          "username": "Username",
+          "password": "Password",
+          "use_tls": "Use HTTPS/TLS",
+          "verify_ssl": "Verify SSL certificate",
+          "dsl_mode": "DSL information",
+          "scan_interval": "Polling interval (seconds)"
+        },
+        "data_description": {
+          "port": "Leave empty for default port (49000 without TLS, 49443 with HTTPS/TLS).",
+          "verify_ssl": "Disable for self-signed FRITZ!Box certificates."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to FRITZ!Box.",
+      "invalid_auth": "Invalid username or password.",
+      "unknown": "Unexpected error occurred."
+    }
+  },
+  "selector": {
+    "dsl_mode": {
+      "options": {
+        "auto": "Automatic detection",
+        "enabled": "Enabled (Force DSL sensors)",
+        "disabled": "Disabled"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "dsl_curr_downstream": {
+        "name": "DSL sync download"
+      },
+      "dsl_curr_upstream": {
+        "name": "DSL sync upload"
+      },
+      "dsl_max_downstream": {
+        "name": "Line capacity download"
+      },
+      "dsl_max_upstream": {
+        "name": "Line capacity upload"
+      },
+      "uptime": {
+        "name": "Uptime"
+      }
+    },
+    "binary_sensor": {
+      "dsl_connected": {
+        "name": "DSL Access Multiplexer"
+      }
+    },
+    "switch": {
+      "wlan_24ghz": {
+        "name": "Wi-Fi (2.4 GHz)"
+      },
+      "wlan_5ghz": {
+        "name": "Wi-Fi (5 GHz)"
+      },
+      "wlan_6ghz": {
+        "name": "Wi-Fi (6 GHz)"
+      },
+      "wlan_guest": {
+        "name": "Guest Wi-Fi"
+      },
+      "wlan_generic": {
+        "name": "Wi-Fi ({ssid})"
+      }
+    },
+    "button": {
+      "reboot": {
+        "name": "Reboot device"
+      },
+      "all_wlan_on": {
+        "name": "Turn on Wi-Fi"
+      },
+      "all_wlan_off": {
+        "name": "Turn off Wi-Fi"
+      }
+    }
+  }
+}

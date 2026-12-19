@@ -1,0 +1,139 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "FRITZ! Tools einrichten",
+        "description": "Verbindungsdaten zur FRITZ!Box eingeben.",
+        "data": {
+          "host": "IP-Adresse oder Hostname",
+          "port": "Port (optional)",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "use_tls": "HTTPS/TLS verwenden",
+          "verify_ssl": "SSL-Zertifikat überprüfen",
+          "dsl_mode": "DSL-Informationen",
+          "scan_interval": "Abruf-Intervall (Sekunden)"
+        },
+        "data_description": {
+          "port": "Leer lassen für Standard-Port (49000 ohne TLS, 49443 mit HTTPS/TLS).",
+          "verify_ssl": "Deaktivieren für selbstsignierte Zertifikate der FRITZ!Box."
+        }
+      },
+      "reconfigure": {
+        "title": "FRITZ! Tools neu konfigurieren",
+        "description": "Verbindungs- und Integrationseinstellungen anpassen.",
+        "data": {
+          "host": "IP-Adresse oder Hostname",
+          "port": "Port (optional)",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "use_tls": "HTTPS/TLS verwenden",
+          "verify_ssl": "SSL-Zertifikat überprüfen",
+          "dsl_mode": "DSL-Informationen",
+          "scan_interval": "Abruf-Intervall (Sekunden)"
+        },
+        "data_description": {
+          "port": "Leer lassen für Standard-Port (49000 ohne TLS, 49443 mit HTTPS/TLS).",
+          "verify_ssl": "Deaktivieren für selbstsignierte Zertifikate der FRITZ!Box."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zur FRITZ!Box fehlgeschlagen. Bitte IP, Port und TR-064-Einstellungen prüfen.",
+      "invalid_auth": "Ungültiger Benutzername oder falsches Passwort.",
+      "unknown": "Unerwarteter Fehler aufgetreten."
+    },
+    "abort": {
+      "already_configured": "Dieses Gerät ist bereits eingerichtet.",
+      "reconfigure_successful": "Konfiguration erfolgreich aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "FRITZ! Tools Einstellungen",
+        "description": "Geräte- und Abrufeinstellungen anpassen.",
+        "data": {
+          "host": "IP-Adresse oder Hostname",
+          "port": "Port optional)",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "use_tls": "HTTPS/TLS verwenden",
+          "verify_ssl": "SSL-Zertifikat überprüfen",
+          "dsl_mode": "DSL-Informationen",
+          "scan_interval": "Abruf-Intervall (Sekunden)"
+        },
+        "data_description": {
+          "port": "Leer lassen für Standard-Port (49000 ohne TLS, 49443 mit HTTPS/TLS).",
+          "verify_ssl": "Deaktivieren für selbstsignierte Zertifikate der FRITZ!Box."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zur FRITZ!Box fehlgeschlagen.",
+      "invalid_auth": "Ungültiger Benutzername oder falsches Passwort.",
+      "unknown": "Unerwarteter Fehler aufgetreten."
+    }
+  },
+  "selector": {
+    "dsl_mode": {
+      "options": {
+        "auto": "Automatische Erkennung",
+        "enabled": "Aktiviert (DSL-Sensoren erzwingen)",
+        "disabled": "Deaktiviert"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "dsl_curr_downstream": {
+        "name": "DSL-Sync Download"
+      },
+      "dsl_curr_upstream": {
+        "name": "DSL-Sync Upload"
+      },
+      "dsl_max_downstream": {
+        "name": "Leitungskapazität Download"
+      },
+      "dsl_max_upstream": {
+        "name": "Leitungskapazität Upload"
+      },
+      "uptime": {
+        "name": "Gerät gestartet"
+      }
+    },
+    "binary_sensor": {
+      "dsl_connected": {
+        "name": "DSL-Vermittlungsstelle"
+      }
+    },
+    "switch": {
+      "wlan_24ghz": {
+        "name": "WLAN (2,4 GHz)"
+      },
+      "wlan_5ghz": {
+        "name": "WLAN (5 GHz)"
+      },
+      "wlan_6ghz": {
+        "name": "WLAN (6 GHz)"
+      },
+      "wlan_guest": {
+        "name": "WLAN-Gast"
+      },
+      "wlan_generic": {
+        "name": "WLAN ({ssid})"
+      }
+    },
+    "button": {
+      "reboot": {
+        "name": "Gerät neu starten"
+      },
+      "all_wlan_on": {
+        "name": "WLAN einschalten"
+      },
+      "all_wlan_off": {
+        "name": "WLAN ausschalten"
+      }
+    }
+  }
+}

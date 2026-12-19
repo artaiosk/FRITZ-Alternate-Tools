@@ -1,0 +1,15 @@
+{
+  "domain": "fritz_alternate_tools",
+  "name": "FRITZ! Alternate Tools",
+  "codeowners": [
+    "@artaiosk"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/artaiosk/FRITZ-Alternate-Tools",
+  "iot_class": "local_polling",
+  "requirements": [
+    "fritzconnection>=1.14.0"
+  ],
+  "version": "0.1.0"
+}
