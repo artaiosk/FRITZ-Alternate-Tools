@@ -1,9 +1,9 @@
 # FRITZ! Alternate Tools
 
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.12%2B-blue.svg?style=for-the-badge)](https://www.home-assistant.io/)
-[![GitHub Release](https://img.shields.io/github/v/release/artaiosk/FRITZ-Alternate-Tools?style=for-the-badge)]
+![GitHub Release](https://img.shields.io/github/v/release/artaiosk/FRITZ-Alternate-Tools?style=for-the-badge)
 [![GitHub License](https://img.shields.io/github/license/artaiosk/FRITZ-Alternate-Tools?style=for-the-badge)](https://github.com)
-[![Languages](https://img.shields.io/badge/Languages-DE%20%7C%20EN-orange.svg?style=for-the-badge)]()
+[![Languages](https://img.shields.io/badge/Languages-DE%20%7C%20EN-lightseagreen.svg?style=for-the-badge)]()
 
 Eine alternative FRITZ!Box Custom Integration für **Home Assistant (ab Version 2026.12)**, wenn die FRITZ!Box hauptsächlich als WLAN-AP, Telefonanlage oder als reines DSL-Modem genutzt wird. Speziell wenn die FRITZ!Box als DSL-Modem fungiert. Mit der Konfiguration, ohne Internet Zugangsdaten und aktiviertem PPPoE-Passthrough.
 
