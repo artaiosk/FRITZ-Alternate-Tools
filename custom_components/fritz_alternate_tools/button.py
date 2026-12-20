@@ -21,8 +21,11 @@ async def async_setup_entry(
     coordinator = entry.runtime_data
     entities: list[ButtonEntity] = [FritzToolsRebootButton(coordinator)]
 
-    wlan_count = len(coordinator.data.get("wlan", {}))
-    if wlan_count > 1:
+    wlan_map = coordinator.data.get("wlan", {})
+    physical_wlan_count = sum(
+        1 for info in wlan_map.values() if not info.get("is_guest", False)
+    )
+    if physical_wlan_count > 1:
         entities.append(FritzToolsAllWlanOnButton(coordinator))
         entities.append(FritzToolsAllWlanOffButton(coordinator))
 

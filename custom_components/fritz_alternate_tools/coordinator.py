@@ -214,9 +214,11 @@ class FritzToolsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             standard = item["standard"].lower()
 
             if idx == total and total >= 2:
+                item["is_guest"] = True
                 item["translation_key"] = "wlan_guest"
                 item["key"] = "wlan_guest"
             elif channel > 14 or standard in ("a", "ac", "ax"):
+                item["is_guest"] = False
                 if idx >= 3 and total >= 4:
                     item["translation_key"] = "wlan_6ghz"
                     item["key"] = f"wlan_{idx}_6ghz"
@@ -224,9 +226,11 @@ class FritzToolsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     item["translation_key"] = "wlan_5ghz"
                     item["key"] = f"wlan_{idx}_5ghz"
             elif idx == 1:
+                item["is_guest"] = False
                 item["translation_key"] = "wlan_24ghz"
                 item["key"] = "wlan_1_24ghz"
             else:
+                item["is_guest"] = False
                 item["translation_key"] = "wlan_generic"
                 item["key"] = f"wlan_{idx}"
 
@@ -250,19 +254,24 @@ class FritzToolsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         await self.async_request_refresh()
 
     async def async_set_all_wlan(self, enable: bool) -> None:
-        """Enable or disable all discovered WLANConfiguration services."""
+        """Enable or disable all physical WLAN modules (excluding Guest Wi-Fi)."""
         wlan_dict: dict[int, dict[str, Any]] = (self.data or {}).get("wlan", {})
+        physical_indices = [
+            idx
+            for idx in sorted(wlan_dict.keys())
+            if not wlan_dict[idx].get("is_guest", False)
+        ]
 
-        def _call_all() -> None:
+        def _call_physical() -> None:
             fc = self._get_connection()
-            for idx in sorted(wlan_dict.keys()):
+            for idx in physical_indices:
                 service = wlan_dict[idx]["service"]
                 try:
                     fc.call_action(service, "SetEnable", NewEnable=enable)
                 except (FritzServiceError, FritzActionError) as err:
                     _LOGGER.warning("Could not switch %s: %s", service, err)
 
-        await self.hass.async_add_executor_job(_call_all)
+        await self.hass.async_add_executor_job(_call_physical)
         await self.async_request_refresh()
 
     async def async_reboot(self) -> None:
